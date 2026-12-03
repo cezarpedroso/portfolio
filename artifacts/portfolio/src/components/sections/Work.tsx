@@ -410,7 +410,7 @@ export function Work() {
         aria-hidden="true"
         draggable={false}
         loading="lazy"
-        className="pointer-events-none absolute left-[-19rem] top-[47%] z-0 hidden w-[20rem] -translate-y-1/2 -scale-x-100 select-none xl:block 2xl:left-[-25rem]"
+        className="pointer-events-none absolute left-[-19rem] top-[54%] z-0 hidden w-[20rem] -translate-y-1/2 -scale-x-100 select-none xl:block 2xl:left-[-25rem]"
       />
       <motion.div
         initial={{ opacity: 0, y: 10 }}

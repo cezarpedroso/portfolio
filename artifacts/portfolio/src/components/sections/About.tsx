@@ -16,23 +16,32 @@ export function About() {
           <div className="drop-cap mt-8 max-w-3xl space-y-6 font-reading text-xl leading-9 text-muted-foreground">
             <p>
               I'm a software engineer originally from Curitiba, Brazil, now
-              based in Iowa. I enjoy building software that solves real
-              problems, especially when it involves backend systems, software
-              architecture, and figuring out how things work under the hood.
+              based in Iowa. My interest in technology began long before I knew
+              what software engineering was. As a child, I spent countless
+              hours exploring the terminal, taking computers apart, and trying
+              to understand how everything worked.
             </p>
             <p>
-              Outside of programming, I'm usually fueled by coffee, playing
-              volleyball, or reading about history and philosophy. I've always
-              been curious about not just how things work, but why they work the
-              way they do. That curiosity naturally finds its way into how I
-              approach software engineering.
+              That curiosity eventually led me to pursue a B.A. in Software
+              Engineering with a minor in Information Technology. Today, I'm
+              particularly interested in backend development, automation,
+              artificial intelligence, and the architecture behind the systems
+              we rely on every day. I enjoy understanding what happens beneath
+              the surface and building software that serves a meaningful
+              purpose.
             </p>
             <p>
-              I graduated with a B.A. in Software Engineering and a minor in
-              Information Technology. Whether I'm building something new,
-              exploring an unfamiliar subject, or getting into a good
-              conversation about history over coffee, I'm always looking for
-              something new to learn.
+              Outside of technology, I have a great appreciation for history,
+              particularly the Middle Ages, the Roman Empire, and ancient
+              Greece. I also enjoy reading about philosophy, playing
+              volleyball, and having a good cup of coffee.
+            </p>
+            <p>
+              I've always believed there is value in understanding the past
+              while remaining curious about the future. This website is a small
+              reflection of that belief, a place to document my work, share my
+              thoughts, and explore the subjects that interest me, both within
+              and beyond technology.
             </p>
           </div>
         </div>
