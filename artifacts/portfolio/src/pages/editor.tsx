@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Check, ExternalLink, Loader2, Save } from "lucide-react";
+import { Check, ExternalLink, Loader2, LockKeyhole, Save } from "lucide-react";
 import { BlogPostContent } from "@/components/blog/BlogPostContent";
 import { formatBlogDate, loadBlogPosts, slugify, type BlogPost } from "@/lib/blog";
 
@@ -9,6 +9,8 @@ const githubBranch = "main";
 const postsPath = "artifacts/portfolio/public/posts.json";
 const apiUrl = `https://api.github.com/repos/${githubOwner}/${githubRepository}/contents/${postsPath}`;
 const tokenStorageKey = "portfolio-editor-github-token";
+const editorAccessKey = "portfolio-editor-access";
+const editorPassword = "2005";
 
 type GitHubFile = {
   content: string;
@@ -63,6 +65,9 @@ function githubHeaders(token: string) {
 }
 
 export default function Editor() {
+  const [accessGranted, setAccessGranted] = useState(() => window.sessionStorage.getItem(editorAccessKey) === "granted");
+  const [password, setPassword] = useState("");
+  const [accessError, setAccessError] = useState("");
   const [token, setToken] = useState(() => window.localStorage.getItem(tokenStorageKey) ?? "");
   const [rememberToken, setRememberToken] = useState(() => Boolean(window.localStorage.getItem(tokenStorageKey)));
   const [posts, setPosts] = useState<BlogPost[]>([]);
@@ -75,10 +80,23 @@ export default function Editor() {
   const [commitUrl, setCommitUrl] = useState("");
 
   useEffect(() => {
-    loadBlogPosts().then(setPosts).catch(() => setPosts([]));
-  }, []);
+    if (accessGranted) loadBlogPosts().then(setPosts).catch(() => setPosts([]));
+  }, [accessGranted]);
 
   const tagsText = useMemo(() => post.tags.join(", "), [post.tags]);
+
+  const unlockEditor = (event: FormEvent) => {
+    event.preventDefault();
+    if (password !== editorPassword) {
+      setAccessError("That password is not correct.");
+      return;
+    }
+
+    window.sessionStorage.setItem(editorAccessKey, "granted");
+    setAccessGranted(true);
+    setPassword("");
+    setAccessError("");
+  };
 
   const updateToken = (value: string) => {
     setToken(value);
@@ -191,6 +209,40 @@ export default function Editor() {
       setPublishing(false);
     }
   };
+
+  if (!accessGranted) {
+    return (
+      <section className="flex min-h-[calc(100vh-13rem)] items-center py-12 sm:py-16">
+        <form onSubmit={unlockEditor} className="mx-auto w-full max-w-md border border-border bg-card p-6 sm:p-8">
+          <LockKeyhole className="h-8 w-8 text-primary" aria-hidden="true" />
+          <h1 className="mt-5 font-serif text-4xl font-semibold text-foreground">Editor access</h1>
+          <p className="mt-3 text-base leading-7 text-muted-foreground">Enter the password to open the private publishing tool.</p>
+
+          <label className="mt-7 block">
+            <span className="text-base font-semibold text-foreground">Password</span>
+            <input
+              type="password"
+              inputMode="numeric"
+              value={password}
+              onChange={(event) => {
+                setPassword(event.target.value);
+                setAccessError("");
+              }}
+              autoComplete="current-password"
+              autoFocus
+              className="mt-2 h-12 w-full border border-input bg-background px-4 text-base text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+            />
+          </label>
+
+          {accessError && <p className="mt-3 text-sm font-semibold text-destructive" role="alert">{accessError}</p>}
+
+          <button type="submit" className="button-primary mt-6 w-full justify-center">
+            Unlock editor
+          </button>
+        </form>
+      </section>
+    );
+  }
 
   return (
     <section className="py-12 sm:py-16">
