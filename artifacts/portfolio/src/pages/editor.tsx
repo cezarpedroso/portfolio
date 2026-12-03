@@ -8,6 +8,7 @@ const githubRepository = "portfolio";
 const githubBranch = "main";
 const postsPath = "artifacts/portfolio/public/posts.json";
 const apiUrl = `https://api.github.com/repos/${githubOwner}/${githubRepository}/contents/${postsPath}`;
+const tokenStorageKey = "portfolio-editor-github-token";
 
 type GitHubFile = {
   content: string;
@@ -62,7 +63,8 @@ function githubHeaders(token: string) {
 }
 
 export default function Editor() {
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(() => window.localStorage.getItem(tokenStorageKey) ?? "");
+  const [rememberToken, setRememberToken] = useState(() => Boolean(window.localStorage.getItem(tokenStorageKey)));
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [post, setPost] = useState<BlogPost>(emptyPost);
   const [editingSlug, setEditingSlug] = useState("");
@@ -77,6 +79,20 @@ export default function Editor() {
   }, []);
 
   const tagsText = useMemo(() => post.tags.join(", "), [post.tags]);
+
+  const updateToken = (value: string) => {
+    setToken(value);
+    if (rememberToken) {
+      if (value) window.localStorage.setItem(tokenStorageKey, value);
+      else window.localStorage.removeItem(tokenStorageKey);
+    }
+  };
+
+  const updateRememberToken = (remember: boolean) => {
+    setRememberToken(remember);
+    if (remember && token) window.localStorage.setItem(tokenStorageKey, token);
+    else window.localStorage.removeItem(tokenStorageKey);
+  };
 
   const selectPost = (slug: string) => {
     setEditingSlug(slug);
@@ -182,7 +198,7 @@ export default function Editor() {
         <p className="font-mono text-sm uppercase tracking-[0.1em] text-primary">Private publishing tool</p>
         <h1 className="mt-3 font-serif text-5xl font-semibold text-foreground sm:text-6xl">Blog editor</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">
-          Write an entry here and publish it directly to the portfolio repository. Your token stays in this page's memory and is sent only to GitHub.
+          Write an entry here and publish it directly to the portfolio repository. Your token is sent only to GitHub and can optionally be remembered on this device.
         </p>
       </div>
 
@@ -191,7 +207,7 @@ export default function Editor() {
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-base leading-7 text-muted-foreground">
           <li>Create a fine-grained personal access token for only <strong className="text-foreground">cezarpedroso/portfolio</strong>.</li>
           <li>Give it <strong className="text-foreground">Contents: Read and write</strong> permission.</li>
-          <li>Paste it below whenever you want to publish. Do not commit or share the token.</li>
+          <li>Paste it below, then choose whether this browser should remember it. Do not commit or share the token.</li>
         </ol>
         <a
           href="https://github.com/settings/personal-access-tokens/new"
@@ -229,7 +245,7 @@ export default function Editor() {
             <h3 className="font-serif text-2xl font-semibold text-foreground">Publish a new post</h3>
             <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-7 text-muted-foreground">
               <li>Open <strong className="font-mono text-foreground">/editor</strong> on your deployed website.</li>
-              <li>Paste your fine-grained GitHub token and write the post.</li>
+              <li>Paste your fine-grained GitHub token once, select <strong className="text-foreground">Remember token on this device</strong>, and write the post.</li>
               <li>Select <strong className="text-foreground">Publish post</strong>. The editor commits the post to GitHub.</li>
               <li>Vercel detects the commit and deploys it automatically. The entry then appears in <strong className="font-mono text-foreground">/blog</strong>.</li>
             </ol>
@@ -255,11 +271,26 @@ export default function Editor() {
             <input
               type="password"
               value={token}
-              onChange={(event) => setToken(event.target.value)}
+              onChange={(event) => updateToken(event.target.value)}
               autoComplete="off"
               placeholder="github_pat_…"
               className="mt-2 h-12 w-full border border-input bg-card px-4 text-base text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
+          </label>
+
+          <label className="flex items-start gap-3 border border-border bg-card p-4">
+            <input
+              type="checkbox"
+              checked={rememberToken}
+              onChange={(event) => updateRememberToken(event.target.checked)}
+              className="mt-1 h-4 w-4 accent-primary"
+            />
+            <span>
+              <span className="block text-base font-semibold text-foreground">Remember token on this device</span>
+              <span className="mt-1 block text-sm leading-6 text-muted-foreground">
+                Stored only in this browser. Uncheck this option to forget it immediately.
+              </span>
+            </span>
           </label>
 
           <label className="block">
