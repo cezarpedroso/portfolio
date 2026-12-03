@@ -1,24 +1,64 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { IlluminatedC } from "@/components/brand/IlluminatedC";
+import { formatBlogDate, loadBlogPosts, type BlogPost } from "@/lib/blog";
 
 export default function Blog() {
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadBlogPosts(controller.signal)
+      .then(setPosts)
+      .catch((reason: Error) => {
+        if (reason.name !== "AbortError") setError(reason.message);
+      })
+      .finally(() => setLoading(false));
+    return () => controller.abort();
+  }, []);
+
   return (
-    <section className="py-16 sm:py-24" aria-labelledby="library-status">
-      <div className="grid gap-12 border-y border-border py-12 lg:grid-cols-[.65fr_1.35fr] lg:py-16">
-        <div className="text-secondary"><IlluminatedC className="h-24 w-24" decorative /></div>
-        <div>
-          <h2 id="library-status" className="font-serif text-4xl font-semibold text-foreground sm:text-5xl">
-            The library is being prepared.
-          </h2>
-          <p className="mt-6 max-w-2xl font-reading text-xl leading-8 text-muted-foreground">
-            Technical notes and essays will appear here as they are published.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/projects" className="button-primary">Visit the workshop</Link>
-            <a href="mailto:cezarapedroso@gmail.com" className="button-secondary">Start a conversation</a>
-          </div>
+    <section className="py-16 sm:py-24" aria-labelledby="blog-title">
+      <h1 id="blog-title" className="border-b border-border pb-5 font-serif text-5xl font-semibold text-foreground sm:text-6xl">
+        Library
+      </h1>
+
+      {loading && <p className="py-14 text-lg text-muted-foreground">Opening the archive…</p>}
+
+      {error && <p className="py-14 text-lg text-destructive">{error}</p>}
+
+      {!loading && !error && posts.length === 0 && (
+        <div className="border-b border-border py-14">
+          <h2 className="font-serif text-3xl font-semibold text-foreground">The first entry is still being written.</h2>
+          <p className="mt-3 max-w-xl text-lg text-muted-foreground">Technical notes and essays will appear here as they are published.</p>
         </div>
-      </div>
+      )}
+
+      {!loading && posts.length > 0 && (
+        <div>
+          {posts.map((post) => (
+            <article key={post.slug} className="grid gap-4 border-b border-border py-9 sm:grid-cols-[10rem_1fr] sm:gap-10">
+              <time className="font-mono text-sm uppercase tracking-[0.08em] text-muted-foreground" dateTime={post.date}>
+                {formatBlogDate(post.date)}
+              </time>
+              <div>
+                <Link href={`/blog/${post.slug}`} className="group">
+                  <h2 className="font-serif text-3xl font-semibold text-foreground transition-colors group-hover:text-primary sm:text-4xl">
+                    {post.title}
+                  </h2>
+                </Link>
+                <p className="mt-3 max-w-3xl text-lg leading-8 text-muted-foreground">{post.excerpt}</p>
+                {post.tags.length > 0 && (
+                  <p className="mt-4 font-mono text-sm uppercase tracking-[0.08em] text-primary">
+                    {post.tags.join(" · ")}
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -13,6 +13,8 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
 import NotFound from "@/pages/not-found";
 import Blog from "@/pages/blog";
+import BlogPostPage from "@/pages/blog-post";
+import Editor from "@/pages/editor";
 
 const queryClient = new QueryClient();
 
@@ -108,6 +110,15 @@ function BlogPage() {
   );
 }
 
+function BlogEntryPage({ params }: { params: { slug: string } }) {
+  return <SiteShell><BlogPostPage slug={params.slug} /></SiteShell>;
+}
+
+function EditorPage() {
+  useDocumentMeta("Blog Editor | Cezar Pedroso", "Publish and update portfolio blog posts.");
+  return <SiteShell><Editor /></SiteShell>;
+}
+
 function AboutPage() {
   useDocumentMeta("About | Cezar Pedroso", pageDescriptions.about);
   return (
@@ -128,6 +139,8 @@ function Router() {
     <Switch>
       <Route path="/experience" component={ExperiencePage} />
       <Route path="/projects" component={ProjectsPage} />
+      <Route path="/editor" component={EditorPage} />
+      <Route path="/blog/:slug" component={BlogEntryPage} />
       <Route path="/blog" component={BlogPage} />
       <Route path="/about" component={AboutPage} />
       <Route path="/" component={HomePage} />

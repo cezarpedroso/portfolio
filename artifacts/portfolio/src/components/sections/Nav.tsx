@@ -19,11 +19,11 @@ export function Nav() {
     <nav className="sticky top-0 z-50 border-b border-[#9f8249]/55 bg-[#211d19] text-[#f8f5ee] shadow-[0_8px_24px_rgba(33,29,25,0.12)]" aria-label="Primary navigation">
       <div className="mx-auto flex h-[4.75rem] max-w-6xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-10">
         <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="Cezar Pedroso home">
-          <span className="h-11 w-11 shrink-0 overflow-hidden border border-[#d0b36c]/70 bg-[#e5c98c]">
+          <span className="h-11 w-11 shrink-0 overflow-hidden">
             <img
-              src="/logo.jpg"
+              src="/header-logo.png"
               alt=""
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
               aria-hidden="true"
             />
           </span>
