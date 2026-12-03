@@ -85,8 +85,20 @@ function ExperiencePage() {
   return (
     <SiteShell>
       <Experience />
-      <Skills />
-      <Contact />
+      <div className="relative">
+        <img
+          src="/skills-greek.png"
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          loading="lazy"
+          className="pointer-events-none absolute bottom-0 left-[-24rem] z-0 hidden w-[24rem] select-none xl:block 2xl:left-[-29rem]"
+        />
+        <div className="relative z-10">
+          <Skills />
+          <Contact />
+        </div>
+      </div>
     </SiteShell>
   );
 }
