@@ -401,7 +401,7 @@ export function Work() {
           src="/projects-corner-figure.png"
           alt=""
           draggable={false}
-          className="absolute right-0 top-0 w-[27rem] translate-x-[10%] select-none"
+          className="absolute right-0 top-0 w-[27rem] translate-x-[10%] select-none drop-shadow-[0_12px_9px_rgba(45,34,28,0.18)]"
         />
       </div>
       <img
