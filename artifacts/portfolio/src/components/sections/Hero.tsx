@@ -31,15 +31,18 @@ export function Hero() {
             className="relative z-10 max-w-3xl sm:w-[68%] lg:w-[58%]"
           >
           <h1 className="font-serif text-5xl font-semibold leading-[1.02] tracking-[-0.025em] text-foreground sm:text-6xl lg:text-7xl">
-            Welcome, fellow traveler! My name is Cezar Pedroso
+            Welcome, fellow traveler!
           </h1>
-          <p className="mt-8 max-w-3xl font-reading text-2xl leading-relaxed text-muted-foreground sm:text-3xl">
-            This is my digital manuscript; a collection of my work, ideas,
-            experiences, and curiosities. Here, modern technology meets an
-            appreciation for the past.
+          <h2 className="mt-5 font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+            I&apos;m Cezar Pedroso, a software engineer
+          </h2>
+          <p className="mt-6 max-w-2xl font-reading text-xl leading-relaxed text-muted-foreground sm:text-2xl">
+            Within these pages, you&apos;ll find a collection of my work, writings,
+            experiences, and curiosities. A digital manuscript shaped by a passion
+            for technology and an appreciation for history.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link href="/projects" className="button-primary">Explore my work</Link>
             <Link href="/about" className="button-secondary">A little about me</Link>
             <button type="button" onClick={() => setResumeOpen(true)} className="button-text">
