@@ -66,24 +66,24 @@ export function ResumeViewer({ open, onClose }: ResumeViewerProps) {
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-[100] bg-background/95 p-2 backdrop-blur-md sm:p-4"
+      className="fixed inset-0 z-[100] bg-foreground/75 p-2 backdrop-blur-sm sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-viewer-title"
     >
-      <div className="flex h-full min-h-0 flex-col border border-border bg-background shadow-2xl">
-        <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
+      <div className="flex h-full min-h-0 flex-col border border-border bg-background">
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-border px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <FileText className="h-4 w-4 text-primary" />
             <div>
               <h2
                 id="resume-viewer-title"
-                className="font-sans text-sm font-medium text-foreground"
+                className="font-serif text-xl font-semibold text-foreground"
               >
                 Cezar Pedroso - Resume
               </h2>
-              <p className="font-mono text-[9px] tracking-widest text-muted-foreground uppercase">
-                Secure local document preview
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                Document preview · 100% scale
               </p>
             </div>
           </div>
@@ -92,7 +92,7 @@ export function ResumeViewer({ open, onClose }: ResumeViewerProps) {
             <a
               href={resumeUrl}
               download="Cezar_Pedroso_Resume.pdf"
-              className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-primary uppercase transition-colors hover:text-secondary"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-secondary"
             >
               <Download className="h-3.5 w-3.5" />
               Download PDF

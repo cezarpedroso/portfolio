@@ -1,21 +1,23 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Link } from "wouter";
+import { IlluminatedC } from "@/components/brand/IlluminatedC";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <section className="flex min-h-[62vh] items-center py-20">
+      <div className="w-full border-y border-border py-14 sm:py-20">
+        <IlluminatedC className="h-16 w-16" decorative />
+        <p className="mt-8 metadata-label">404 · Missing folio</p>
+        <h1 className="mt-4 max-w-3xl font-serif text-5xl font-semibold leading-tight text-foreground sm:text-7xl">
+          This page is not in the archive.
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+          The address may have changed, or the requested page may never have been written.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-4">
+          <Link href="/" className="button-primary">Return home</Link>
+          <Link href="/projects" className="button-secondary">Browse projects</Link>
+        </div>
+      </div>
+    </section>
   );
 }

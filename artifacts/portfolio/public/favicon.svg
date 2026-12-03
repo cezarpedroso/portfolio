@@ -1,3 +1,8 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <rect x="3" y="3" width="66" height="66" fill="#fffcf7" stroke="#a68a50" stroke-width="3"/>
+  <path d="M9 9h14M9 9v14M63 9H49M63 9v14M9 63h14M9 63V49M63 63H49M63 63V49" fill="none" stroke="#702b2b" stroke-width="3"/>
+  <path d="M13 36c7-8 8-16 5-23 8 5 13 4 18-2M59 36c-7 8-8 16-5 23-8-5-13-4-18 2" fill="none" stroke="#415c68" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="16" cy="35" r="3" fill="#a68a50"/>
+  <circle cx="56" cy="37" r="3" fill="#a68a50"/>
+  <text x="36" y="53" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="700" fill="#702b2b">C</text>
 </svg>

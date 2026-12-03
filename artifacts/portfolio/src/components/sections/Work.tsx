@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SiGithub } from "react-icons/si";
-import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { X } from "lucide-react";
 
 type Slide = {
   label: string;
@@ -311,11 +310,11 @@ function ProjectCarousel({
       transition={{ duration: 0.3, ease: "easeOut" }}
       className="overflow-hidden"
     >
-      <div className="mt-5 border border-border/60 bg-muted/20">
-        <div className="flex items-center justify-between px-4 py-2 border-b border-border/60">
-          <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+      <div className="mt-8 border border-border bg-card">
+        <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
+          <span className="font-mono text-sm tracking-[0.08em] text-muted-foreground uppercase">
             {String(current + 1).padStart(2, "0")} /{" "}
-            {String(slides.length).padStart(2, "0")} — {slide.label}
+            {String(slides.length).padStart(2, "0")} · {slide.label}
           </span>
           <div className="flex items-center gap-3">
             {slide.kind !== "image" && (
@@ -323,9 +322,8 @@ function ProjectCarousel({
                 href={slide.source}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs tracking-widest text-primary hover:text-secondary transition-colors uppercase"
+                className="editorial-link text-sm font-semibold"
               >
-                <ExternalLink className="w-3 h-3" />
                 Open {slide.kind === "pdf" ? "PDF" : "Report"}
               </a>
             )}
@@ -334,7 +332,7 @@ function ProjectCarousel({
               className="text-muted-foreground hover:text-foreground transition-colors"
               aria-label="Close preview"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -342,7 +340,7 @@ function ProjectCarousel({
         <div
           className={`relative bg-background/60 overflow-hidden ${
             slide.kind === "image"
-              ? "aspect-video"
+              ? "aspect-[16/10]"
               : "h-[70vh] min-h-[32rem] max-h-[52rem]"
           }`}
         >
@@ -367,35 +365,22 @@ function ProjectCarousel({
               sandbox={slide.kind === "document" ? "" : undefined}
             />
           )}
-          <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-primary/30 z-10" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-primary/30 z-10" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-primary/30 z-10" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-primary/30 z-10" />
-          <button
-            onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-white/90 hover:text-white transition-colors z-10 bg-black/55 rounded p-1"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/90 hover:text-white transition-colors z-10 bg-black/55 rounded p-1"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
         </div>
 
-        <div className="flex justify-center gap-1.5 py-3">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`w-1.5 h-1.5 rounded-full transition-colors ${i === current ? "bg-primary" : "bg-border"}`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
+        <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 sm:px-5">
+          <button type="button" onClick={prev} className="editorial-link text-sm font-semibold">Previous</button>
+          <div className="flex justify-center gap-2" aria-label="Choose preview image">
+            {slides.map((item, i) => (
+              <button
+                key={item.label}
+                onClick={() => setCurrent(i)}
+                className={`h-2 w-2 border transition-colors ${i === current ? "border-primary bg-primary" : "border-border bg-transparent"}`}
+                aria-label={`Show ${item.label}`}
+                aria-current={i === current ? "true" : undefined}
+              />
+            ))}
+          </div>
+          <button type="button" onClick={next} className="editorial-link text-sm font-semibold">Next</button>
         </div>
       </div>
     </motion.div>
@@ -410,121 +395,77 @@ export function Work() {
   };
 
   return (
-    <section id="projects" className="py-16">
+    <section id="projects" className="py-16 sm:py-24">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        transition={{ duration: 0.32, ease: "easeOut" }}
       >
-        <h2 className="mb-10 font-mono text-base tracking-widest text-primary uppercase">
-          01 Projects
-        </h2>
+        <h2 className="mb-12 border-b border-border pb-5 font-serif text-4xl font-semibold text-foreground sm:text-5xl">Projects</h2>
 
-        <div className="space-y-10">
+        <div>
           {projectsInDisplayOrder.map((project) => (
-            <article key={project.id} className="pt-6 border-t border-border">
-              <div className="mb-3">
-                <div className="mb-2 font-mono text-sm tracking-wider text-muted-foreground">
-                  PROJECT {project.id}
-                </div>
-                {project.slides.length > 0 ? (
-                  <button
-                    onClick={() => toggleCarousel(project.id)}
-                    className="text-left group w-full"
-                    aria-expanded={openCarousel === project.id}
-                  >
-                    <h3 className="mb-1 inline-flex flex-wrap items-center gap-2 font-sans text-2xl font-medium text-foreground transition-colors group-hover:text-primary md:text-3xl">
-                      {project.title}
-                      <span className="border border-primary/30 bg-primary/5 px-3 py-1.5 font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors group-hover:border-primary/60 group-hover:text-primary">
-                        {openCarousel === project.id ? "CLOSE ↑" : "PREVIEW ↓"}
-                      </span>
-                    </h3>
-                  </button>
-                ) : (
-                  <h3 className="mb-1 font-sans text-2xl font-medium text-foreground md:text-3xl">
-                    {project.title}
-                  </h3>
-                )}
-                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm tracking-wider text-muted-foreground uppercase">
-                  <span>
-                    TYPE:{" "}
-                    <span className="text-foreground/80">{project.type}</span>
-                  </span>
-                  <span>
-                    YEAR:{" "}
-                    <span className="text-foreground/80">{project.year}</span>
-                  </span>
-                  <span>
-                    STATUS:{" "}
-                    <span className="text-foreground/80">{project.status}</span>
-                  </span>
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-                    Stack:
-                  </span>
-                  {project.stack.split(" / ").map((technology) => (
-                    <span
-                      key={technology}
-                      className="border border-border/70 bg-muted/20 px-2.5 py-1.5 font-mono text-xs tracking-wide text-foreground/75"
+            <article key={project.id} className="border-b border-border py-10 sm:py-14">
+              <div className="grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-12">
+                <aside>
+                  <p className="metadata-label">{project.type}</p>
+                  <dl className="mt-6 space-y-4 text-sm">
+                    <div>
+                      <dt className="text-muted-foreground">Year</dt>
+                      <dd className="mt-1 font-semibold text-foreground">{project.year}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Status</dt>
+                      <dd className="mt-1 font-semibold text-foreground">{project.status}</dd>
+                    </div>
+                  </dl>
+                </aside>
+
+                <div>
+                  {project.slides.length > 0 ? (
+                    <button
+                      onClick={() => toggleCarousel(project.id)}
+                      className="group w-full text-left"
+                      aria-expanded={openCarousel === project.id}
                     >
-                      {technology}
-                    </span>
-                  ))}
+                      <h3 className="font-serif text-4xl font-semibold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-5xl">
+                        {project.title}
+                      </h3>
+                      <span className="mt-3 inline-block border-b border-primary/40 pb-1 text-sm font-semibold text-primary">
+                        {openCarousel === project.id ? "Close preview" : "Open project preview"}
+                      </span>
+                    </button>
+                  ) : (
+                    <h3 className="font-serif text-4xl font-semibold leading-tight text-foreground sm:text-5xl">{project.title}</h3>
+                  )}
+
+                  <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{project.description}</p>
+                  <p className="mt-5 font-mono text-sm leading-7 text-foreground/70">{project.stack.replaceAll(" / ", " · ")}</p>
+
+                  <ul className="mt-7 max-w-3xl space-y-3 border-t border-border pt-6">
+                    {project.highlights.map((highlight) => (
+                      <li key={highlight} className="grid grid-cols-[.75rem_1fr] gap-3 text-base leading-7 text-muted-foreground">
+                        <span className="mt-[.7rem] h-1.5 w-1.5 bg-secondary" aria-hidden="true" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {(project.live || project.github) && (
+                    <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-base font-semibold">
+                      {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" className="editorial-link">Live site</a>}
+                      {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="editorial-link">GitHub repository</a>}
+                    </div>
+                  )}
+
+                  <AnimatePresence>
+                    {openCarousel === project.id && (
+                      <ProjectCarousel slides={project.slides} onClose={() => setOpenCarousel(null)} />
+                    )}
+                  </AnimatePresence>
                 </div>
               </div>
-
-              <p className="mb-5 mt-5 max-w-3xl font-sans text-base leading-relaxed text-foreground/80 md:text-lg">
-                {project.description}
-              </p>
-
-              <ul className="mb-5 max-w-3xl space-y-3 pl-5 list-disc marker:text-primary">
-                {project.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="pl-1 font-sans text-base leading-relaxed text-foreground/75"
-                  >
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-
-              <AnimatePresence>
-                {openCarousel === project.id && (
-                  <ProjectCarousel
-                    slides={project.slides}
-                    onClose={() => setOpenCarousel(null)}
-                  />
-                )}
-              </AnimatePresence>
-
-              {(project.live || project.github) && (
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-sm tracking-widest text-primary hover:text-secondary transition-colors uppercase hover:underline underline-offset-4"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      Visit Live Site
-                    </a>
-                  )}
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-mono text-sm tracking-widest text-primary hover:text-secondary transition-colors uppercase hover:underline underline-offset-4"
-                    >
-                      <SiGithub className="w-3.5 h-3.5" />
-                      View on GitHub
-                    </a>
-                  )}
-                </div>
-              )}
             </article>
           ))}
         </div>

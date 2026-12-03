@@ -102,59 +102,34 @@ const experiences: ExperienceEntry[] = [
 
 export function Experience() {
   return (
-    <section id="experience" className="py-16">
+    <section id="experience" className="py-16 sm:py-24">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        transition={{ duration: 0.32, ease: "easeOut" }}
       >
-        <h2 className="mb-10 font-mono text-base tracking-widest text-primary uppercase">
-          02 Experience
+        <h2 className="border-b border-border pb-5 font-serif text-4xl font-semibold text-foreground sm:text-5xl">
+          Experience
         </h2>
 
-        <div className="space-y-8">
+        <div>
           {experiences.map((exp) => (
-            <article key={exp.id} className="pt-6 border-t border-border">
-              <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-3 gap-2">
-                <h3 className="font-sans text-xl font-medium text-foreground md:text-2xl">
-                  <span className="mr-4 font-mono text-sm text-muted-foreground">
-                    ENTRY {exp.id}
-                  </span>
+            <article key={exp.id} className="border-b border-border py-9 sm:py-10">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+                <div>
+                  <h3 className="font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
                   {exp.title}
-                </h3>
-                <span className="font-mono text-sm tracking-wider text-muted-foreground uppercase">
-                  {exp.period}
-                </span>
+                  </h3>
+                  <p className="mt-1 text-lg font-semibold text-primary">{exp.company}</p>
+                  <p className="mt-1 text-base text-muted-foreground">{exp.location}</p>
+                </div>
+                <p className="shrink-0 font-mono text-sm uppercase tracking-[0.08em] text-muted-foreground">{exp.period}</p>
               </div>
 
-              <div className="mb-2 font-mono text-sm tracking-wider text-primary uppercase">
-                COMPANY:{" "}
-                <span className="font-semibold text-foreground">
-                  {exp.company}
-                </span>
-              </div>
-
-              <div className="mb-2 font-mono text-sm tracking-wider text-primary uppercase">
-                LOCATION:{" "}
-                <span className="text-foreground/80">{exp.location}</span>
-              </div>
-
-              <div className="mb-5 font-mono text-sm tracking-wider text-primary uppercase">
-                FOCUS: <span className="text-foreground/80">{exp.focus}</span>
-              </div>
-
-              <ul className="max-w-4xl space-y-3 pl-5 list-disc marker:text-primary">
+              <ul className="mt-5 max-w-4xl list-disc space-y-2 pl-5 text-[17px] leading-7 text-muted-foreground marker:text-primary">
                 {exp.highlights.map((highlight) => (
-                  <li
-                    key={highlight.label}
-                    className="pl-1 font-sans text-base leading-relaxed text-foreground/80 md:text-[17px]"
-                  >
-                    <strong className="font-medium text-foreground">
-                      {highlight.label}:
-                    </strong>{" "}
-                    {highlight.text}
-                  </li>
+                  <li key={highlight.label}>{highlight.text}</li>
                 ))}
               </ul>
             </article>
