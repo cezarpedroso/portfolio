@@ -76,28 +76,6 @@ const experiences: ExperienceEntry[] = [
       },
     ],
   },
-  {
-    id: "003",
-    title: "Self-Employed Contract Software Engineer",
-    company: "Self-Employed",
-    location: "Remote",
-    period: "Jul 2025 - Present",
-    focus: "Custom Software / Industrial Operations",
-    highlights: [
-      {
-        label: "Ownership",
-        text: "Delivered custom software and asset-management systems for four mechanical and industrial maintenance companies in Brazil, owning requirements, architecture, testing, cloud delivery, and client support.",
-      },
-      {
-        label: "Operational Improvement",
-        text: "Replaced paper workflows with barcode-based asset tracking and preventive-maintenance software for industrial compressors.",
-      },
-      {
-        label: "Full-Stack Delivery",
-        text: "Built C#, .NET, React, Blazor, and PostgreSQL applications for inventory, maintenance scheduling, work orders, and reporting.",
-      },
-    ],
-  },
 ];
 
 export function Experience() {
