@@ -396,6 +396,14 @@ export function Work() {
 
   return (
     <section id="projects" className="relative py-16 sm:py-24">
+      <div className="pointer-events-none absolute left-1/2 top-0 z-0 hidden h-[28rem] w-screen -translate-x-1/2 overflow-hidden xl:block" aria-hidden="true">
+        <img
+          src="/projects-corner-figure.png"
+          alt=""
+          draggable={false}
+          className="absolute right-0 top-0 w-[27rem] translate-x-[10%] select-none"
+        />
+      </div>
       <img
         src="/projects-musician.png"
         alt=""
