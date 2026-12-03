@@ -8,15 +8,9 @@ export default function NotFound() {
         <IlluminatedC className="h-16 w-16" decorative />
         <p className="mt-8 metadata-label">404 · Missing folio</p>
         <h1 className="mt-4 max-w-3xl font-serif text-5xl font-semibold leading-tight text-foreground sm:text-7xl">
-          This page is not in the archive.
+          It appears, fellow traveler, that you have wandered beyond the known world.
         </h1>
-        <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-          The address may have changed, or the requested page may never have been written.
-        </p>
-        <div className="mt-9 flex flex-wrap gap-4">
-          <Link href="/" className="button-primary">Return home</Link>
-          <Link href="/projects" className="button-secondary">Browse projects</Link>
-        </div>
+        <Link href="/" className="button-primary mt-9">Return to familiar lands</Link>
       </div>
     </section>
   );
