@@ -30,12 +30,21 @@ const skillGroups = [
 
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 border-t border-border py-16 sm:py-24">
+    <section id="skills" className="relative scroll-mt-24 border-t border-border py-16 sm:py-24">
+      <img
+        src="/skills-greek.png"
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        loading="lazy"
+        className="pointer-events-none absolute left-[-19rem] top-1/2 z-0 hidden w-[24rem] -translate-y-1/2 select-none xl:block 2xl:left-[-25rem]"
+      />
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.32, ease: "easeOut" }}
+        className="relative z-10"
       >
         <h2 className="border-b border-border pb-5 font-serif text-4xl font-semibold text-foreground sm:text-5xl">Skills</h2>
 

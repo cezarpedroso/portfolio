@@ -34,7 +34,7 @@ export function Hero() {
             Welcome, fellow traveler!
           </h1>
           <h2 className="mt-5 font-serif text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
-            I&apos;m Cezar Pedroso, a software engineer
+            I&apos;m Cezar Pedroso, a <span className="text-primary">software engineer</span>
           </h2>
           <p className="mt-6 max-w-2xl font-reading text-xl leading-relaxed text-muted-foreground sm:text-2xl">
             Within these pages, you&apos;ll find a collection of my work, writings,
