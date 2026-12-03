@@ -10,6 +10,8 @@ const navItems = [
   { label: "About", href: "/about" },
 ];
 
+const emailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=cezarapedroso@gmail.com";
+
 export function Nav() {
   const [location] = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,7 +51,7 @@ export function Nav() {
             })}
           </div>
           <span className="h-6 w-px bg-[#f8f5ee]/20" aria-hidden="true" />
-          <a href="mailto:cezarapedroso@gmail.com" className="topbar-nav-link">Contact</a>
+          <a href={emailUrl} target="_blank" rel="noreferrer" className="topbar-nav-link">Contact</a>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -82,7 +84,7 @@ export function Nav() {
                 </Link>
               );
             })}
-            <a className="pt-4 text-base font-semibold text-[#d0b36c]" href="mailto:cezarapedroso@gmail.com">
+            <a className="pt-4 text-base font-semibold text-[#d0b36c]" href={emailUrl} target="_blank" rel="noreferrer">
               cezarapedroso@gmail.com
             </a>
           </div>
