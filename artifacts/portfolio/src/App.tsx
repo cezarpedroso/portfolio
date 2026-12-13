@@ -156,7 +156,7 @@ function Router() {
 function App() {
   useEffect(() => {
     document.documentElement.classList.remove("dark");
-    document.documentElement.style.colorScheme = "light";
+    document.documentElement.style.colorScheme = "dark";
     window.localStorage.removeItem("theme");
   }, []);
 
