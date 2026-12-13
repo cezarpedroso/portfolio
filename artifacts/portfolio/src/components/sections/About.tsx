@@ -26,9 +26,8 @@ export function About() {
               purpose.
             </p>
             <p>
-              Outside of technology, I have a great appreciation for history,
-              particularly the Middle Ages, the Roman Empire, and ancient
-              Greece. I also enjoy reading about philosophy, playing
+              Outside of technology, I have a great appreciation for history.
+              I also enjoy reading about philosophy, playing
               volleyball, and having a good cup of coffee.
             </p>
             <p>

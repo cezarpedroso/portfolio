@@ -21,7 +21,6 @@ export function Nav() {
     <nav className="sticky top-0 z-50 border-b border-border bg-background/95 text-foreground" aria-label="Primary navigation">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-10">
         <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="Cezar Pedroso home">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono text-xs font-semibold text-primary" aria-hidden="true">cp</span>
           <span className="truncate text-base font-semibold">
             Cezar Pedroso
           </span>
