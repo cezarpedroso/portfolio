@@ -5,7 +5,7 @@ const emailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=cezarapedroso@gm
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card/50">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-6 py-8 sm:flex-row sm:px-8 lg:px-10">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-5 px-6 py-8 sm:flex-row sm:px-8 lg:px-10">
         <p className="text-base text-muted-foreground">© 2026 Cezar Pedroso.</p>
 
         <div className="flex items-center gap-5 text-primary">

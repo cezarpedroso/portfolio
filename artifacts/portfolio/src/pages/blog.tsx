@@ -19,12 +19,12 @@ export default function Blog() {
   }, []);
 
   return (
-    <section className="py-16 sm:py-24" aria-labelledby="blog-title">
-      <h1 id="blog-title" className="border-b border-border pb-5 font-serif text-5xl font-semibold text-foreground sm:text-6xl">
-        Library
+    <section className="py-12 sm:py-16" aria-labelledby="blog-title">
+      <h1 id="blog-title" className="border-b border-border pb-5 font-serif text-3xl font-semibold text-foreground sm:text-4xl">
+        Blog
       </h1>
 
-      {loading && <p className="py-14 text-lg text-muted-foreground">Opening the archive…</p>}
+      {loading && <p className="py-14 text-lg text-muted-foreground">Loading posts…</p>}
 
       {error && <p className="py-14 text-lg text-destructive">{error}</p>}
 

@@ -50,10 +50,10 @@ function SiteShell({ children }: { children: ReactNode }) {
   }, [location]);
 
   return (
-    <div className="min-h-[100dvh] overflow-x-hidden bg-background text-foreground selection:bg-primary/15 selection:text-primary">
+    <div className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-foreground selection:bg-primary/15 selection:text-primary">
       <a href="#main-content" className="skip-link">Skip to content</a>
       <Nav />
-      <main id="main-content" className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-10">
+      <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-6 sm:px-8 lg:px-10">
         {children}
       </main>
       <Footer />
@@ -86,14 +86,6 @@ function ExperiencePage() {
     <SiteShell>
       <Experience />
       <div className="relative">
-        <img
-          src="/skills-greek.png"
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          loading="lazy"
-          className="pointer-events-none absolute bottom-0 left-[-24rem] z-0 hidden w-[24rem] select-none xl:block 2xl:left-[-29rem]"
-        />
         <div className="relative z-10">
           <Skills />
           <Contact />
@@ -114,7 +106,7 @@ function ProjectsPage() {
 }
 
 function BlogPage() {
-  useDocumentMeta("Library | Cezar Pedroso", pageDescriptions.blog);
+  useDocumentMeta("Blog | Cezar Pedroso", pageDescriptions.blog);
   return (
     <SiteShell>
       <Blog />

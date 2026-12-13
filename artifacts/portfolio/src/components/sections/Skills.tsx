@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 
 const skillGroups = [
   {
@@ -30,14 +29,10 @@ const skillGroups = [
 
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 border-t border-border py-16 sm:py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.32, ease: "easeOut" }}
+    <section id="skills" className="scroll-mt-24 border-t border-border py-12 sm:py-16">
+      <div
       >
-        <h2 className="border-b border-border pb-5 font-serif text-4xl font-semibold text-foreground sm:text-5xl">Skills</h2>
+        <h2 className="border-b border-border pb-5 font-serif text-3xl font-semibold text-foreground">Skills</h2>
 
         <dl className="border-b border-border">
           {skillGroups.map((group) => (
@@ -49,7 +44,7 @@ export function Skills() {
             </div>
           ))}
         </dl>
-      </motion.div>
+      </div>
     </section>
   );
 }

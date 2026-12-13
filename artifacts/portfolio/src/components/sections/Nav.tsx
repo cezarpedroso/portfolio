@@ -18,18 +18,11 @@ export function Nav() {
   useEffect(() => setMenuOpen(false), [location]);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#9f8249]/55 bg-[#211d19] text-[#f8f5ee] shadow-[0_8px_24px_rgba(33,29,25,0.12)]" aria-label="Primary navigation">
-      <div className="mx-auto flex h-[4.75rem] max-w-6xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-10">
+    <nav className="sticky top-0 z-50 border-b border-border bg-background/95 text-foreground" aria-label="Primary navigation">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6 sm:px-8 lg:px-10">
         <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="Cezar Pedroso home">
-          <span className="h-11 w-11 shrink-0 overflow-hidden">
-            <img
-              src="/header-logo.png"
-              alt=""
-              className="h-full w-full object-contain"
-              aria-hidden="true"
-            />
-          </span>
-          <span className="truncate font-serif text-xl font-semibold tracking-[0.01em] text-[#f8f5ee] transition-colors group-hover:text-[#d0b36c] sm:text-2xl">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono text-xs font-semibold text-primary" aria-hidden="true">cp</span>
+          <span className="truncate text-base font-semibold">
             Cezar Pedroso
           </span>
         </Link>
@@ -50,7 +43,7 @@ export function Nav() {
               );
             })}
           </div>
-          <span className="h-6 w-px bg-[#f8f5ee]/20" aria-hidden="true" />
+          <span className="h-6 w-px bg-border" aria-hidden="true" />
           <a href={emailUrl} target="_blank" rel="noreferrer" className="topbar-nav-link">Contact</a>
         </div>
 
@@ -58,7 +51,7 @@ export function Nav() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#f8f5ee]/25 text-[#f8f5ee] transition-colors hover:border-[#d0b36c] hover:text-[#d0b36c]"
+            className="inline-flex h-10 w-10 items-center justify-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -69,7 +62,7 @@ export function Nav() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-[#f8f5ee]/15 bg-[#211d19] px-6 py-5 lg:hidden">
+        <div id="mobile-menu" className="border-t border-border bg-background px-6 py-5 lg:hidden">
           <div className="mx-auto grid max-w-6xl gap-1">
             {navItems.map((item) => {
               const active = location === item.href;
@@ -77,14 +70,14 @@ export function Nav() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`border-b border-[#f8f5ee]/15 py-3 font-serif text-2xl transition-colors hover:text-[#d0b36c] ${active ? "text-[#d0b36c]" : "text-[#f8f5ee]"}`}
+                  className={`border-b border-border py-3 text-lg transition-colors hover:text-primary ${active ? "text-primary" : "text-foreground"}`}
                   aria-current={active ? "page" : undefined}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <a className="pt-4 text-base font-semibold text-[#d0b36c]" href={emailUrl} target="_blank" rel="noreferrer">
+            <a className="pt-4 text-base font-semibold text-primary" href={emailUrl} target="_blank" rel="noreferrer">
               cezarapedroso@gmail.com
             </a>
           </div>

@@ -27,19 +27,19 @@ export default function BlogPostPage({ slug }: { slug: string }) {
     return (
       <section className="py-20">
         <h1 className="font-serif text-5xl font-semibold text-foreground">Entry not found.</h1>
-        <Link href="/blog" className="button-primary mt-8">Return to the library</Link>
+        <Link href="/blog" className="button-primary mt-8">Return to the blog</Link>
       </section>
     );
   }
 
   return (
-    <article className="py-16 sm:py-24">
-      <Link href="/blog" className="editorial-link text-base font-semibold">Back to the library</Link>
+    <article className="py-12 sm:py-16">
+      <Link href="/blog" className="editorial-link text-base font-semibold">Back to the blog</Link>
       <header className="mt-10 border-b border-border pb-10">
         <time className="font-mono text-sm uppercase tracking-[0.08em] text-primary" dateTime={post.date}>
           {formatBlogDate(post.date)}
         </time>
-        <h1 className="mt-4 max-w-4xl font-serif text-5xl font-semibold leading-tight text-foreground sm:text-7xl">
+        <h1 className="mt-4 max-w-4xl font-serif text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
           {post.title}
         </h1>
         <p className="mt-6 max-w-3xl text-xl leading-8 text-muted-foreground">{post.excerpt}</p>

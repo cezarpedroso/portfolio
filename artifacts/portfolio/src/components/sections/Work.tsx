@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
 import { X } from "lucide-react";
 
 type Slide = {
@@ -303,11 +303,7 @@ function ProjectCarousel({
   const next = () => setCurrent((c) => (c === slides.length - 1 ? 0 : c + 1));
 
   return (
-    <motion.div
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: "auto" }}
-      exit={{ opacity: 0, height: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+    <div
       className="overflow-hidden"
     >
       <div className="mt-8 border border-border bg-card">
@@ -383,7 +379,7 @@ function ProjectCarousel({
           <button type="button" onClick={next} className="editorial-link text-sm font-semibold">Next</button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -395,36 +391,16 @@ export function Work() {
   };
 
   return (
-    <section id="projects" className="relative py-16 sm:py-24">
-      <div className="pointer-events-none absolute left-1/2 top-0 z-0 hidden h-[28rem] w-screen -translate-x-1/2 overflow-hidden xl:block" aria-hidden="true">
-        <img
-          src="/projects-corner-figure.png"
-          alt=""
-          draggable={false}
-          className="absolute right-0 top-0 w-[27rem] translate-x-[10%] select-none drop-shadow-[0_12px_9px_rgba(45,34,28,0.18)]"
-        />
-      </div>
-      <img
-        src="/projects-musician.png"
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        loading="lazy"
-        className="pointer-events-none absolute left-[-19rem] top-[54%] z-0 hidden w-[20rem] -translate-y-1/2 -scale-x-100 select-none xl:block 2xl:left-[-25rem]"
-      />
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.32, ease: "easeOut" }}
+    <section id="projects" className="relative py-12 sm:py-16">
+      <div
         className="relative z-10"
       >
-        <h2 className="mb-12 border-b border-border pb-5 font-serif text-4xl font-semibold text-foreground sm:text-5xl">Projects</h2>
+        <h2 className="mb-2 border-b border-border pb-5 font-serif text-3xl font-semibold text-foreground">Projects</h2>
 
         <div>
           {projectsInDisplayOrder.map((project) => (
             <article key={project.id} className="border-b border-border py-10 sm:py-14">
-              <div className="grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-12">
+              <div className="grid gap-6 lg:grid-cols-[10rem_1fr] lg:gap-10">
                 <aside>
                   <p className="metadata-label">{project.type}</p>
                   <dl className="mt-6 space-y-4 text-sm">
@@ -446,7 +422,7 @@ export function Work() {
                       className="group w-full text-left"
                       aria-expanded={openCarousel === project.id}
                     >
-                      <h3 className="font-serif text-4xl font-semibold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-5xl">
+                      <h3 className="font-serif text-2xl font-semibold leading-tight text-foreground transition-colors group-hover:text-primary">
                         {project.title}
                       </h3>
                       <span className="mt-3 inline-block border-b border-primary/40 pb-1 text-sm font-semibold text-primary">
@@ -454,7 +430,7 @@ export function Work() {
                       </span>
                     </button>
                   ) : (
-                    <h3 className="font-serif text-4xl font-semibold leading-tight text-foreground sm:text-5xl">{project.title}</h3>
+                    <h3 className="font-serif text-3xl font-semibold leading-tight text-foreground">{project.title}</h3>
                   )}
 
                   <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{project.description}</p>
@@ -476,17 +452,15 @@ export function Work() {
                     </div>
                   )}
 
-                  <AnimatePresence>
                     {openCarousel === project.id && (
                       <ProjectCarousel slides={project.slides} onClose={() => setOpenCarousel(null)} />
                     )}
-                  </AnimatePresence>
                 </div>
               </div>
             </article>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
